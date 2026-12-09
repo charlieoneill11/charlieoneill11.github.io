@@ -114,15 +114,15 @@ hr {
     padding: 44px 0 10px;
     border-bottom: 2px solid var(--rule);
 
-    // An Oxford rule: thick over thin. The thin rule is a border, not a shadow, so the paper grain
-    // runs through the gap.
-    &::after {
-        content: '';
+    // An Oxford rule: a thick line over a course of tesserae (assets/js/mosaic.js), with the paper
+    // grain running through the gap.
+    .tile-course {
         position: absolute;
         left: 0;
-        right: 0;
-        bottom: -6px;
-        border-top: 1px solid var(--rule);
+        bottom: -10px;
+        width: 100%;
+        height: 5px;
+        pointer-events: none;
     }
 
     .site-name {
@@ -347,6 +347,7 @@ footer {
 }
 
 .home-sections {
+    position: relative;
     margin-top: 60px;
     padding-top: 28px;
     border-top: 1px solid var(--hairline);
@@ -600,7 +601,7 @@ footer {
         float: left;
         font-size: 4em;
         line-height: 0.76;
-        padding: 9px 10px 0 0;
+        padding: 14px 22px 4px 4px;
         font-weight: 500;
         color: var(--rubric);
     }
@@ -865,19 +866,11 @@ footer {
 }
 
 // Painted things that sit behind the text, blended into the paper like the boats.
-.initial-wash, .note-wash {
+.note-wash {
     position: absolute;
     z-index: -1;
     pointer-events: none;
     mix-blend-mode: var(--paint-blend);
-}
-
-.initial-wash {
-    width: 120px;
-    height: 116px;
-}
-
-.note-wash {
     opacity: 0;
     transition: opacity 0.35s ease;
 
@@ -902,11 +895,38 @@ footer {
         border-top: 1px solid var(--hairline);
     }
 
-    canvas {
-        width: 110px;
-        height: 62px;
-        mix-blend-mode: var(--paint-blend);
+    .tile-lozenge {
+        position: static;
+        transform: none;
+        background: none;
     }
+}
+
+// Tesserae (assets/js/mosaic.js): the initial's emblema, the lozenge on a section line, the
+// maker's mark in the footer. Sizes come from the script, except the lozenge's.
+.initial-tiles {
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.tile-lozenge {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: 44px;
+    height: 44px;
+    transform: translate(-50%, -50%);
+    background: var(--bg);
+    background-image: var(--grain);
+    pointer-events: none;
+}
+
+.tile-mark {
+    width: 22px;
+    height: 12px;
+    margin-right: 8px;
+    vertical-align: -1px;
 }
 
 .hedera {
@@ -1291,13 +1311,6 @@ footer {
     font-size: 0.85rem;
     filter: url(#stamp-ink);
     opacity: 0.88;
-}
-
-@media (max-width: $bp-narrow) {
-    .initial-wash {
-        width: 104px;
-        height: 100px;
-    }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -128,45 +128,20 @@
         });
     }
 
-    // The first paragraph of prose takes a rubricated initial on a small wash of blue.
+    // The first paragraph of prose takes a rubricated initial; mosaic.js sets it in tesserae.
     function initial(content) {
         const first = [...content.children].find((el) => !el.matches('aside, hr, .dinkus, figure, script') && el.textContent.trim());
         if (!first || first.tagName !== 'P' || !/^[“"‘']?[A-Za-z]/.test(first.textContent.trim())) return;
         first.classList.add('opening');
-        const canvas = document.createElement('canvas');
-        canvas.className = 'initial-wash';
-        canvas.setAttribute('aria-hidden', 'true');
-        content.append(canvas);
-        onRepaint(() => {
-            canvas.style.left = `${first.offsetLeft - 30}px`;
-            canvas.style.top = `${first.offsetTop - 18}px`;
-            const { ctx, w, h } = fit(canvas);
-            const p = palette();
-            const rand = mulberry32(seedOf(location.pathname));
-            ctx.globalCompositeOperation = p.op;
-            wash(ctx, ellipse(w * 0.46, h * 0.5, w * 0.34, h * 0.33, 9, rand), { color: p.pale, layers: 22, alpha: 0.06, baseVar: 0.12, layerVar: 0.07, texture: 0.6 }, rand);
-            wash(ctx, ellipse(w * 0.43, h * 0.53, w * 0.19, h * 0.18, 8, rand), { color: p.bay, layers: 10, alpha: 0.05, baseVar: 0.1, layerVar: 0.06, texture: 0.5 }, rand);
-            rim(ctx, ellipse(w * 0.46, h * 0.5, w * 0.31, h * 0.3, 9, rand), { color: p.bay, width: 0.7, alpha: 0.18, variance: 0.08, closed: true }, rand);
-        });
     }
 
-    // Section breaks become one of the homepage boats, painted small.
-    function boatsBetweenSections(content) {
-        content.querySelectorAll(':scope > hr').forEach((hr, i) => {
+    // Section breaks become a dinkus; mosaic.js lays a lozenge of tesserae in it.
+    function sectionBreaks(content) {
+        content.querySelectorAll(':scope > hr').forEach((hr) => {
             const div = document.createElement('div');
             div.className = 'dinkus';
             div.setAttribute('role', 'separator');
-            const canvas = document.createElement('canvas');
-            canvas.setAttribute('aria-hidden', 'true');
-            div.append(canvas);
             hr.replaceWith(div);
-            onRepaint(() => {
-                const { ctx, w, h } = fit(canvas);
-                const p = palette();
-                const seed = seedOf(location.pathname) + i * 7;
-                blit(ctx, paintBloom(26, p, seed), w / 2, h - 14);
-                blit(ctx, paintBoat(26, p, seed, false), w / 2, h - 14, i % 2 ? -1 : 1, 1);
-            });
         });
     }
 
@@ -675,7 +650,7 @@
         const content = document.querySelector('.post-content');
         if (content) {
             smallCapAcronyms(content);
-            boatsBetweenSections(content);
+            sectionBreaks(content);
             endMark(content);
             initial(content);
             footnoteWashes(content);
