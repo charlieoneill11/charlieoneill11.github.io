@@ -7,6 +7,12 @@ math: true
 tag: ai
 ---
 
+<aside class="post-update" aria-label="Update">
+  <div class="asc">Update · <time datetime="2026-11-27">27 November 2026</time></div>
+  <p>So much for confining myself to a weekend. The following week, Astra and I disproved the unit conjecture for group rings over the integers. We found a non-trivial unit in the integral group ring of the torsion-free Promislow group, settling a question Graham Higman posed in his <a href="https://ora.ox.ac.uk/objects/uuid%3A6e51ca6a-ff96-4427-88c9-211410f678fa">1940 thesis</a>.</p>
+  <a href="https://github.com/charlieoneill11/maths-releases/tree/main/promislow-units">Paper, code and Lean proof</a>
+</aside>
+
 > *There is a flash out of the corner of one’s eye, out of the corner of one’s room, where the clouds outside are pink and orange behind the bridge, and then you look up and there is nothing but grey grey grey.*
 
 (I wrote that while working on this late on a rainy SF afternoon. I'm not sure what it has to do with the following, but it felt appropriate.)
